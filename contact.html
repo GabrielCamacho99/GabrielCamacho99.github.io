@@ -3,40 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070D">
   <title>Contact | Gabriel Camacho</title>
+  <link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <a class="brand" href="./">Gabriel Camacho</a>
-      <nav>
-        <a href="./">Home</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
+  <header class="site-header">
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="site-menu" class="menu" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="./#about">About</a>
+      <a href="./#skills">Skills</a>
+      <a href="./#projects">Projects</a>
+      <a href="./#contact">Contact</a>
+    </nav>
   </header>
 
-  <main class="wrap doc">
-    <h1>Contact</h1>
-    <p class="meta">The best way to reach me:</p>
-    <div class="grid">
-      <a class="card" href="https://www.linkedin.com/in/gabriel-camacho-da-silva">
-        <h2>LinkedIn</h2>
-        <p class="placeholder">gabriel-camacho-da-silva</p>
-      </a>
-      <a class="card" href="https://github.com/GabrielCamacho99">
-        <h2>GitHub</h2>
-        <p class="placeholder">GabrielCamacho99</p>
-      </a>
-    </div>
-  </main>
+  <div class="page">
+    <main class="section">
+      <div class="section-inner">
+        <h1 class="section-title">Contact</h1>
+        <div class="text contact-list">
+          <p>Tell me what you'd like to automate and suggest two or three times. I'll get back to you to confirm.</p>
+          <a class="button" href="mailto:gabriel31299@gmail.com?subject=Call%20request&amp;body=Name%3A%0ACompany%3A%0AWhat%20it%27s%20about%3A%0ATwo%20or%20three%20times%20that%20suit%20you%20%28with%20your%20time%20zone%29%3A">Book a call</a>
+          <div class="copy-row">
+            <span class="address" id="address">gabriel31299@gmail.com</span>
+            <button class="button button-outline copy-button" type="button" hidden>Copy address</button>
+          </div>
+          <p id="copy-status" role="status"></p>
+          <ul class="links">
+            <li><a href="https://www.linkedin.com/in/gabriel-camacho-da-silva">LinkedIn</a></li>
+            <li><a href="https://github.com/GabrielCamacho99">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+    </main>
 
-  <footer>
-    <div class="wrap">
-      <span>© 2026 Gabriel Camacho</span>
-      <span><a href="contact.html">Contact</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a></span>
-    </div>
-  </footer>
+    <footer class="site-footer">
+      <div class="section-inner">
+        <span>© 2026 Gabriel Camacho</span>
+        <nav aria-label="Footer">
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>

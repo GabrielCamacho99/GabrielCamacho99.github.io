@@ -3,48 +3,111 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gabriel Camacho</title>
-  <meta name="description" content="Gabriel Camacho: portfolio (coming soon).">
+  <meta name="theme-color" content="#05070D">
+  <title>Gabriel Camacho | AI agents and automation</title>
+  <meta name="description" content="Gabriel Camacho builds AI agents, workflow automation and test automation, with a person in control of the decisions that matter.">
+  <link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <a class="brand" href="./">Gabriel Camacho</a>
-      <nav>
-        <a href="./">Home</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
+  <header class="site-header">
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="site-menu" class="menu" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="./#about">About</a>
+      <a href="./#skills">Skills</a>
+      <a href="./#projects">Projects</a>
+      <a href="./#contact">Contact</a>
+    </nav>
   </header>
 
-  <main class="wrap">
-    <div class="hero">
-      <h1>Gabriel Camacho</h1>
-      <p>Portfolio coming soon.</p>
-    </div>
+  <div class="page">
+    <main>
+      <section class="hero">
+        <h1>Gabriel Camacho</h1>
+        <p>I build automation that people actually use.</p>
+        <a class="button button-outline" href="mailto:gabriel31299@gmail.com?subject=Call%20request&amp;body=Name%3A%0ACompany%3A%0AWhat%20it%27s%20about%3A%0ATwo%20or%20three%20times%20that%20suit%20you%20%28with%20your%20time%20zone%29%3A">Book a call</a>
+      </section>
 
-    <section id="about">
-      <h2>About</h2>
-      <p class="placeholder">Coming soon.</p>
-    </section>
+      <section class="section" id="about">
+        <div class="section-inner">
+          <h2 class="section-title">About</h2>
+          <div class="text">
+            <p>My work sits where QA, AI agents and process automation meet: I look for the steps that cost a team hours, and turn them into reliable workflows with a person in control of the decisions that matter.</p>
+            <p>I started in software testing, so I treat AI output the way I treat code: it gets checked. I'm based in Lisbon and work in English and Portuguese.</p>
+          </div>
+        </div>
+      </section>
 
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="grid">
-        <div class="card"><div class="bar short"></div><div class="bar"></div><div class="bar"></div></div>
-        <div class="card"><div class="bar short"></div><div class="bar"></div><div class="bar"></div></div>
-        <div class="card"><div class="bar short"></div><div class="bar"></div><div class="bar"></div></div>
+      <section class="section section-alt" id="skills">
+        <div class="section-inner">
+          <h2 class="section-title">Skills</h2>
+          <div class="skills">
+            <div>
+              <h3>AI agents and orchestration</h3>
+              <p>AI agents, multi-agent workflows, LLM orchestration, MCP, n8n, prompt engineering, Claude Code</p>
+            </div>
+            <div>
+              <h3>Automation</h3>
+              <p>Python, TypeScript, JavaScript, REST APIs, RPA, PowerShell</p>
+            </div>
+            <div>
+              <h3>Quality</h3>
+              <p>Playwright, test strategy and design, API testing, Allure, JIRA and Xray (ISTQB certified)</p>
+            </div>
+            <div>
+              <h3>Data and infrastructure</h3>
+              <p>SQL, PostgreSQL, FastAPI, Docker</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-inner">
+          <h2 class="section-title">Projects</h2>
+          <div class="projects">
+            <article class="project">
+              <h3>AI-assisted process automation</h3>
+              <p>A multi-step engineering workflow went from about a week to a few hours. People still validate every AI result.</p>
+              <p class="tools">AI agents, MCP, RPA, Python</p>
+            </article>
+            <article class="project">
+              <h3>Test automation from scratch</h3>
+              <p>An end-to-end suite that grew from 141 to more than 350 tests, with reports that non-technical people can read.</p>
+              <p class="tools">Playwright, TypeScript, Allure</p>
+            </article>
+            <article class="project">
+              <h3>Personal AI assistants</h3>
+              <p>Agents that take over repetitive everyday work and ask before anything important happens.</p>
+              <p class="tools">AI agents, n8n, local and cloud LLMs, Python</p>
+            </article>
+          </div>
+          <p class="more">Want the details? <a href="mailto:gabriel31299@gmail.com?subject=Call%20request&amp;body=Name%3A%0ACompany%3A%0AWhat%20it%27s%20about%3A%0ATwo%20or%20three%20times%20that%20suit%20you%20%28with%20your%20time%20zone%29%3A">Book a call</a></p>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="contact">
+        <div class="section-inner">
+          <h2 class="section-title">Let's talk</h2>
+          <div class="text">
+            <p>Tell me what you'd like to automate and suggest two or three times. I'll get back to you to confirm.</p>
+          </div>
+          <p class="cta"><a class="button" href="mailto:gabriel31299@gmail.com?subject=Call%20request&amp;body=Name%3A%0ACompany%3A%0AWhat%20it%27s%20about%3A%0ATwo%20or%20three%20times%20that%20suit%20you%20%28with%20your%20time%20zone%29%3A">Book a call</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-inner">
+        <span>© 2026 Gabriel Camacho</span>
+        <nav aria-label="Footer">
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy</a>
+        </nav>
       </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <span>© 2026 Gabriel Camacho</span>
-      <span><a href="contact.html">Contact</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a></span>
-    </div>
-  </footer>
+    </footer>
+  </div>
 </body>
 </html>
