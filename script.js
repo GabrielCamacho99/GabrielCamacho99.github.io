@@ -60,11 +60,11 @@
     const asks = {
       "WhatsApp": {
         label: "Your WhatsApp number, with the country code", type: "tel", autocomplete: "tel",
-        pattern: anyNumber, title: "A number with the country code, like +351 912 345 678",
+        pattern: anyNumber, title: "A number with the country code, starting with +",
       },
       "Phone call": {
         label: "Your Portuguese phone number (+351)", type: "tel", autocomplete: "tel",
-        pattern: "\\(?((\\+|00)351)?\\)?[ .\\-]*[239]([ .\\-]*[0-9]){8} *", title: "A Portuguese number, like +351 912 345 678",
+        pattern: "\\(?((\\+|00)351)?\\)?[ .\\-]*[239]([ .\\-]*[0-9]){8} *", title: "A Portuguese number: +351 and nine digits",
       },
       "Telegram": {
         label: "Your Telegram username or number", type: "text", autocomplete: "off",
