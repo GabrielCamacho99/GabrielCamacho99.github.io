@@ -56,7 +56,7 @@
     const contact = form.elements.contact;
     const done = document.getElementById("book-done");
     const copy = document.getElementById("book-copy");
-    const anyNumber = "\\+?[0-9 .\\(\\)\\-]{7,20}";
+    const anyNumber = "\\+?[ .\\(\\)\\-]*([0-9][ .\\(\\)\\-]*){7,15}";
     const asks = {
       "WhatsApp": {
         label: "Your WhatsApp number, with the country code", type: "tel", autocomplete: "tel",
@@ -90,6 +90,13 @@
     form.hidden = false;
     form.querySelectorAll('input[name="how"]').forEach((choice) => choice.addEventListener("change", showReach));
     window.addEventListener("pageshow", showReach);
+
+    const typed = [...form.querySelectorAll('input[type="text"][required], textarea[required]')];
+    const checkTyped = () => typed.forEach((field) => {
+      field.setCustomValidity(field.value && !field.value.trim() ? "Please fill in this field." : "");
+    });
+    form.addEventListener("input", checkTyped);
+    window.addEventListener("pageshow", checkTyped);
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
