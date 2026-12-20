@@ -48,4 +48,74 @@
       }
     });
   }
+
+  const form = document.getElementById("book");
+  if (form) {
+    const reach = document.getElementById("reach");
+    const reachLabel = document.getElementById("reach-label");
+    const contact = form.elements.contact;
+    const done = document.getElementById("book-done");
+    const copy = document.getElementById("book-copy");
+    const anyNumber = "\\+?[0-9 .\\(\\)\\-]{7,20}";
+    const asks = {
+      "WhatsApp": {
+        label: "Your WhatsApp number, with the country code", type: "tel", autocomplete: "tel",
+        pattern: anyNumber, title: "A number with the country code, like +351 912 345 678",
+      },
+      "Phone call": {
+        label: "Your Portuguese phone number (+351)", type: "tel", autocomplete: "tel",
+        pattern: "\\(?((\\+|00)351)?\\)?[ .\\-]*[239]([ .\\-]*[0-9]){8} *", title: "A Portuguese number, like +351 912 345 678",
+      },
+      "Telegram": {
+        label: "Your Telegram username or number", type: "text", autocomplete: "off",
+        pattern: `@?[A-Za-z][A-Za-z0-9_]{4,31}|${anyNumber}`, title: "A username like @name, or a number with the country code",
+      },
+    };
+    let message = "";
+
+    const showReach = () => {
+      const ask = asks[form.elements.how.value];
+      reach.hidden = !ask;
+      contact.disabled = !ask;
+      contact.required = Boolean(ask);
+      if (ask) {
+        reachLabel.textContent = ask.label;
+        contact.type = ask.type;
+        contact.autocomplete = ask.autocomplete;
+        contact.pattern = ask.pattern;
+        contact.title = ask.title;
+      }
+    };
+
+    form.hidden = false;
+    form.querySelectorAll('input[name="how"]').forEach((choice) => choice.addEventListener("change", showReach));
+    window.addEventListener("pageshow", showReach);
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const value = (name) => form.elements[name].value.replace(/\s+/g, " ").trim();
+      const lines = [
+        `Name: ${value("name")}`,
+        `Company: ${value("company")}`,
+        `What it's about: ${value("about")}`,
+        `Two or three times that suit you (with your time zone): ${value("times")}`,
+        `How to talk: ${value("how")}`,
+      ];
+      if (!contact.disabled) lines.push(`Number or username: ${value("contact")}`);
+      message = lines.join("\r\n");
+      const to = document.getElementById("address").textContent;
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent("Call request")}&body=${encodeURIComponent(message)}`;
+      done.textContent = `Your email app should open now. Nothing happened? Copy the request and send it to ${to} with the subject "Call request".`;
+      copy.hidden = false;
+    });
+
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(message);
+        done.textContent = "Request copied.";
+      } catch {
+        done.textContent = "Could not copy. Please write to the address below.";
+      }
+    });
+  }
 })();

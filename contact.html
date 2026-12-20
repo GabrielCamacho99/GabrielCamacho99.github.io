@@ -26,8 +26,30 @@
       <div class="section-inner">
         <h1 class="section-title">Contact</h1>
         <div class="text contact-list">
-          <p>Tell me what you'd like to automate and suggest two or three times. I'll get back to you to confirm.</p>
-          <a class="button" href="mailto:gabriel31299@gmail.com?subject=Call%20request&amp;body=Name%3A%0ACompany%3A%0AWhat%20it%27s%20about%3A%0ATwo%20or%20three%20times%20that%20suit%20you%20%28with%20your%20time%20zone%29%3A">Book a call</a>
+          <p>Tell me what you'd like to automate and suggest two or three times. You choose how we talk. I'll get back to you to confirm.</p>
+          <form class="book-form" id="book" hidden>
+            <p class="field"><label for="book-name">Your name</label><input id="book-name" name="name" type="text" autocomplete="name" maxlength="60" required></p>
+            <p class="field"><label for="book-company">Company <span class="meta">(optional)</span></label><input id="book-company" name="company" type="text" autocomplete="organization" maxlength="60"></p>
+            <p class="field"><label for="book-about">What it's about</label><textarea id="book-about" name="about" rows="3" maxlength="400" required></textarea></p>
+            <p class="field"><label for="book-times">Two or three times that suit you, with your time zone</label><input id="book-times" name="times" type="text" maxlength="200" aria-describedby="times-hint" required><span class="meta hint" id="times-hint">For example: Tue 12 Jan 10:00 or Wed 13 Jan 15:30, Lisbon time</span></p>
+            <fieldset class="field">
+              <legend>How would you like to talk?</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="how" value="Google Meet" required><span>Google Meet</span></label>
+                <label class="choice"><input type="radio" name="how" value="Microsoft Teams" required><span>Teams</span></label>
+                <label class="choice"><input type="radio" name="how" value="WhatsApp" required><span>WhatsApp</span></label>
+                <label class="choice"><input type="radio" name="how" value="Telegram" required><span>Telegram</span></label>
+                <label class="choice"><input type="radio" name="how" value="Phone call" required><span>Phone (Portugal only)</span></label>
+              </div>
+            </fieldset>
+            <p class="field" id="reach" hidden><label for="book-contact" id="reach-label">Your number</label><input id="book-contact" name="contact" type="text" maxlength="40" disabled></p>
+            <button class="button" type="submit">Book a call</button>
+            <p class="meta">This opens your email app with the request written out. You press send.</p>
+            <div id="book-done" role="status"></div>
+            <button class="button button-outline" id="book-copy" type="button" hidden>Copy the request</button>
+          </form>
+          <noscript><p>The button opens your email app with a short list to fill in: your name, your company, what it's about, two or three times, and how you'd like to talk (Google Meet, Teams, WhatsApp, Telegram, or phone in Portugal).</p><a class="button" href="mailto:gabriel31299@gmail.com?subject=Call%20request&amp;body=Name%3A%0ACompany%3A%0AWhat%20it%27s%20about%3A%0ATwo%20or%20three%20times%20that%20suit%20you%20%28with%20your%20time%20zone%29%3A%0AHow%20to%20talk%20%28Google%20Meet%2C%20Teams%2C%20WhatsApp%2C%20Telegram%2C%20or%20phone%20in%20Portugal%29%3A%0ANumber%20or%20username%3A">Book a call</a></noscript>
+          <p>Or write to me directly:</p>
           <div class="copy-row">
             <span class="address" id="address">gabriel31299@gmail.com</span>
             <button class="button button-outline copy-button" type="button" hidden>Copy address</button>
